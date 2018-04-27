@@ -27,5 +27,7 @@ data_dir=/data/bifrost/data
 ./Bifrost -config ./Bifrost.ini
 
 6. 登入管理界面进行管理
+
 打开浏览器，输入 http://127.0.0.1:9090
+
 输入 Bifrost.ini 配置文件中 [user] 模块下的用户名和密码 Bifrost=Bifrost123 进行登入
