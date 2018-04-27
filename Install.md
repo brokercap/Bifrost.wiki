@@ -4,15 +4,25 @@
 3. cd Bifrost_v1.0-beta3_bin_linux
 4. 修改配置文件： vim Bifrost.ini
 [user]
+
 #登入用户名和密码
+
 Bifrost=Bifrost123
+
 [Bifrostd]
+
 #log写到入的文件夹，不配置则默认打印到终端
+
 #log_dir=/data/log/
+
 #监听端口,默认 0.0.0.0:1036
+
 listen=0.0.0.0:9090
+
 #通过界面配置的信息保存文件夹,必须设置
+
 data_dir=/data/bifrost/data
+
 5. 运行(如果要后台运行请请用 nohup)
 ./Bifrost -config ./Bifrost.ini
 
