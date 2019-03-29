@@ -1,1 +1,1 @@
-# Bifrost ---- MySQL到其他服务的高性能异构中间件
+<img src="https://github.com/jc3wish/Bifrost/blob/master/qq.jpg" width="200" alt="qq群"/>
