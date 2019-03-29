@@ -1,1 +1,0 @@
-<img src="https://github.com/jc3wish/Bifrost/blob/master/qq.jpg" width="200" alt="qq群"/>
