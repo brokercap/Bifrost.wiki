@@ -59,6 +59,14 @@ func main(){
 	log.Println("body:",string(body))
 }
 ```
+```
+https://127.0.0.1:21036/db/list?format=json
+```
+
+```
+{"myTest":{"Name":"myTest","ConnectUri":"root:@tcp(127.0.0.1:3306)/test","ConnStatus":"running","ConnErr":"running","ChannelCount":1,"LastChannelID":1,"TableCount":2,"BinlogDumpFileName":"mysql-bin.000015","BinlogDumpPosition":43311,"MaxBinlogDumpFileName":"","MaxBinlogDumpPosition":0,"ReplicateDoDb":{"bifrost_test":1,"test":1},"ServerId":167,"AddTime":0}}
+```
+
 
 #### 表同步列表
 
@@ -117,3 +125,67 @@ type ToServer struct {
 这个接口可以用于监控同步是否正常,当 Error 不为空的时候,则说明同步可能存在问题
 
 监控也要以参考 *Bifrost* 报警模块
+
+**案例**
+```
+https://127.0.0.1:21036/synclist?dbname=myTest&schema_name=&table_name=&toserverkey=&channelid=0&format=json
+
+```
+
+```
+[{"DbName":"myTest","SchemaName":"bifrost_test","TableName":"binlog_field_test","ToServerList":[{"ToServerID":1,"PluginName":"hprose","MustBeSuccess":true,"FilterQuery":false,"FilterUpdate":false,"FieldList":[],"ToServerKey":"sdfsdfsf","BinlogFileNum":0,"BinlogPosition":0,"PluginParam":{},"Status":"","Error":"","ErrorWaitDeal":0,"ErrorWaitData":null}]},{"DbName":"myTest","SchemaName":"test","TableName":"test","ToServerList":[]}]
+
+```
+
+#### 流量
+
+流量接口,可提供 1分钟,10分钟,1小时,8小时,24小时内的的流量信息
+
+返回的流量是全量信息,不是增量,但可以自行通过全量数据的差值算出增量数据
+
+URL : /flow/get?format=json
+
+METHOD : GET
+
+**参数**
+```
+
+dbname       string  数据源名称             可选
+
+channelid    int     通道id,不是通道名字     可选
+
+schema       string  数据库名称             可选
+
+table_name   string  表名称                可选
+
+type         string  查询数据类型(minute,tenminute,hour,eighthour,day)          必填      
+
+```
+
+返回数据结构:
+
+```
+[]CountContent
+
+type CountContent struct {
+	Time int64               // 时间戳
+	Count int64              // 全量条数
+	ByteSize int64           // 全量大小,单位 byte
+}
+
+```
+
+**案例**
+
+```
+https://127.0.0.1:21036/flow/get?format=json&type=minute
+```
+```
+[
+{"Time":1555079740,"Count":0,"ByteSize":0},{"Time":1555079745,"Count":0,"ByteSize":0},
+{"Time":1555079750,"Count":0,"ByteSize":0},{"Time":1555079755,"Count":0,"ByteSize":0},
+{"Time":1555079760,"Count":0,"ByteSize":0},{"Time":1555079765,"Count":0,"ByteSize":0},
+{"Time":1555079770,"Count":0,"ByteSize":0},{"Time":1555079775,"Count":0,"ByteSize":0},
+{"Time":1555079780,"Count":0,"ByteSize":0},{"Time":1555079790,"Count":0,"ByteSize":0},{"Time":1555079800,"Count":0,"ByteSize":0},{"Time":1555079805,"Count":0,"ByteSize":0}
+]
+```
