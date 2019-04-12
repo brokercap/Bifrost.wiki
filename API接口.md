@@ -12,7 +12,7 @@ METHOD: GET
 
 ```
 
-[]DbListStruct
+map[string]DbListStruct
 
 type DbListStruct struct {
 	Name               		string    // DbName
