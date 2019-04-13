@@ -32,7 +32,7 @@ type DbListStruct struct {
 }
 ```
 
-案例:
+##### 案例
 ```
 func main(){
  	//跳过证书验证
@@ -76,7 +76,7 @@ URL : /synclist?format=json
 
 METHOD : POST | GET
 
-**参数**
+##### 参数
 
 ```
 dbname       string  数据源名称             可选
@@ -126,7 +126,7 @@ type ToServer struct {
 
 监控也要以参考 *Bifrost* 报警模块
 
-**案例**
+##### 案例
 ```
 https://127.0.0.1:21036/synclist?dbname=myTest&schema_name=&table_name=&toserverkey=&channelid=0&format=json
 
@@ -147,7 +147,7 @@ URL : /flow/get?format=json
 
 METHOD : GET
 
-**参数**
+##### 参数
 ```
 
 dbname       string  数据源名称             可选
@@ -175,7 +175,7 @@ type CountContent struct {
 
 ```
 
-**案例**
+##### 案例
 
 ```
 https://127.0.0.1:21036/flow/get?format=json&type=minute
