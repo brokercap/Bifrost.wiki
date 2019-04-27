@@ -2,7 +2,6 @@
 
 
 [![Build Status](https://travis-ci.org/jc3wish/Bifrost.svg?branch=v1.1.x)](https://travis-ci.org/jc3wish/Bifrost)
-[![Join the chat at https://gitter.im/jc3wish-Bifrost/Lobby](https://img.shields.io/badge/GITTER-join%20chat-green.svg)](https://gitter.im/jc3wish-Bifrost/Lobby?utm_source=share-link&utm_medium=link&utm_campaign=share-link)
 [![License](https://img.shields.io/github/license/jc3wish/Bifrost.svg)](https://opensource.org/licenses/apache2.0)
 
 
@@ -19,6 +18,7 @@
 * ActiveMQ
 * Kafka
 * Mongodb
+* ClickHouse
 * [Http 自定义服务](https://github.com/jc3wish/Bifrost/blob/v1.1.x/plugin/http/example/http_server/http_server.go)
 * [Hprose RPC 自定义服务](https://github.com/jc3wish/Bifrost/blob/v1.1.x/hprose_server/tcp_server.go)
 
@@ -35,12 +35,20 @@
 
 * 界面化灵活配置不同的数据表
 
-* 一个数据表可以不同的格式同步到多个第三方服务
+* 多数据源,多种目标库支持
 
-* kill,服务宕机等重启自动恢复配置
+* 宕机后重启自动恢复配置
 
 * 支持自定义插件开发，动态加载
 
+* 支持 Email 及 微信企业号等报警功能
+
+* 提供第三方监控平台访问接口(Http Basic验证)
+
+
+### WIKI
+
+[Bifrost WIKI](https://github.com/jc3wish/Bifrost/wiki)
 
 ### MySQL 版本（经过测试）
 
@@ -97,6 +105,13 @@ vim Bifrost.ini
 [user]
 #登入用户名和密码
 Bifrost=Bifrost123
+BifrostMonitor=Bifrost123
+
+[groups]
+#administrator 管理人员可以添加删除等操作
+#monitor 只能查看数据
+Bifrost=administrator
+BifrostMonitor=monitor
 
 [Bifrostd]
 #log写到入的文件夹，默认为启动文件所在文件夹下的logs目录
@@ -129,7 +144,7 @@ tls_crt_file=./etc/server.crt
 
 ##### 生成https证书
 
-[参数证书生成](https://github.com/jc3wish/Bifrost/wiki/HTTPS%E8%AF%81%E4%B9%A6)
+[参考证书生成](https://github.com/jc3wish/Bifrost/wiki/HTTPS%E8%AF%81%E4%B9%A6)
 
 ##### 启动
 `````shell
@@ -185,6 +200,7 @@ https://127.0.0.1:21036
 - github.com/streadway/amqp
 - github.com/garyburd/redigo/redis
 - github.com/syndtr/goleveldb/leveldb
+- github.com/kshvakov/clickhouse
 
 ### QQ群号： 70331601
 <img src="https://github.com/jc3wish/Bifrost/blob/master/qq.jpg" width="250" alt="qq群"/>
