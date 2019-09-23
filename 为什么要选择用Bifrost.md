@@ -1,4 +1,3 @@
-## 为什么要选择用Bifrost
 
 Bifrost 有什么功能?
 
@@ -10,10 +9,9 @@ Bifrost 只能对单表的数据增量操作,很多业务是需要多表的,这�
 
 除了以上的问题,还有其他各种人对Bifrost 等提出质疑,或者觉得这东西没什么用.
 
-今天我们来讲讲 Bifrost 到底能干嘛?为什么要用它!我们对进一一解答
 
 
-- Bifrost 有什么功能?
+- **Bifrost 有什么功能?**
 
 Bifrost 是一个可以将MySQL 表的数据,以增量或者全量的方式 同步到Redis, MongoDB, Memcache,ClickHouse, RabbitMQ, Kafka, ActiveMQ,MySQL, 以及 自定义的 Http 或者 RPC 服务里
 
