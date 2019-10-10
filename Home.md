@@ -5,6 +5,8 @@
 
 *Bifrost* 是一个可以通过界面配置,将 MySQL 数据库中的数据异构的方式同步到Redis,Mongodb,RabbitMQ等甚至自定义RPC服务里的 *简单 高效* 的 异构中间件 .
 
+##### [为什么选择用Bifrost?](https://github.com/brokercap/Bifrost/wiki/%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E9%80%89%E6%8B%A9%E7%94%A8Bifrost)
+
 ##### *实时同步数据只要在界面上用 鼠标 点 点 点 .....*
 
 
@@ -82,25 +84,6 @@
 
 http://test.use.xbifrost.com:21037
 
-##### 在线执行指定的SQL,及查看同步到Redis的情况
-
-http://test.use.xbifrost.com:11522
-
-
-用户名 : Bifrost
-
- 密码 :  Bifrost123
-
-
-##### 在线体验Docker镜像
-
-```
-docker pull jc3wish/bifrostdemo:1.1.0-xxxx
-
-docker run -it -d -p21036:21036 -p11522:11521 jc3wish/bifrostdemo:1.1.0-xxxx
-
-```
-
 
 ### 安装
 
@@ -108,21 +91,9 @@ docker run -it -d -p21036:21036 -p11522:11521 jc3wish/bifrostdemo:1.1.0-xxxx
 
 ```sh
 
-go get github.com/brokercap/Bifrost
+git clone https://github.com/brokercap/Bifrost.git
 
-# windows
-./build.sh windows v1.1.x
-
-# linux
-./build.sh linux v1.1.x
-
-#mac
-./build.sh darwin v1.1.x
-
-#freebsd
-./build.sh freebsd v1.1.x
-
-```
+make install prefix=./target
 
 ##### 二进制文件下载
 `````sh
@@ -186,12 +157,14 @@ tls_crt_file=./etc/server.crt
 [参考证书生成](https://github.com/brokercap/Bifrost/wiki/HTTPS%E8%AF%81%E4%B9%A6)
 
 ##### 启动
+
 `````shell
 ./Bifrost-server start
 
 `````
 
 ##### 停止
+
 `````shell
 ./Bifrost-server stop
 
@@ -199,34 +172,24 @@ tls_crt_file=./etc/server.crt
 
 ### Docker
 
-##### Dockerfile
-`````shell
- FROM centos:centos6.8
- MAINTAINER jc3wish "jc3wish@126.com"
- RUN yum install -y wget unzip
- RUN wget https://github.com/brokercap/Bifrost/releases/download/v1.1.x-release/linux.zip
- RUN unzip linux && cd linux && chmod a+x ./Bifrost-server
- ENTRYPOINT ["linux/Bifrost-server","start"]
- EXPOSE 21036
-
-`````
-
-`````shell
- docker build -t bifrost:1.1.x .
-`````
-
 ##### Docker启动
-`````shell
-docker pull jc3wish/bifrost:1.1.x
 
-docker run -d -p21036:21036 jc3wish/bifrost:1.1.x
+`````shell
+docker pull jc3wish/bifrost
+
+mkdir -p /data/BifrostData
+
+docker run -d -p21036:21036 -v /data/BifrostData:/linux/data jc3wish/bifrost
+
 `````
 
 ##### 管理
+
 https://127.0.0.1:21036
 
 
 ### 界面操作文档
+
 [Bifrost官网](http://www.xbifrost.com/)
 
 ### 感谢相关依懒包提供者
@@ -237,7 +200,7 @@ https://127.0.0.1:21036
 - github.com/bradfitz/gomemcache/memcache
 - gopkg.in/mgo.v2
 - github.com/streadway/amqp
-- github.com/garyburd/redigo/redis
+- github.com/go-redis/redis
 - github.com/syndtr/goleveldb/leveldb
 - github.com/kshvakov/clickhouse
 
