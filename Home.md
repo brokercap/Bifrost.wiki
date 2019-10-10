@@ -26,6 +26,15 @@
 * [Http 自定义服务](https://github.com/brokercap/Bifrost/blob/v1.1.x/plugin/http/example/http_server/http_server.go)
 * [Hprose RPC 自定义服务](https://github.com/brokercap/Bifrost/blob/v1.1.x/hprose_server/tcp_server.go)
 
+
+#### 在线Bifrost界面体验
+
+http://test.use.xbifrost.com:21037
+
+用户名： Bifrost
+
+密码  :  Bifrost123
+
 ![image](https://github.com/brokercap/Bifrost/blob/v1.1.x/bifrost.png)
 
 
@@ -76,13 +85,6 @@
 * 5.7.18
 
 * 8.0.11 (用户密码验证需要采用 mysql_native_password 方式)
-
-
-### 在线体验
-
-##### 在线Bifrost界面体验
-
-http://test.use.xbifrost.com:21037
 
 
 ### 安装
